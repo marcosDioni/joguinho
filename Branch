@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Quiz - Dispositivos</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+}
+
+.pergunta {
+    margin: 20px 0;
+}
+
+button {
+    margin: 5px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.correto {
+    background-color: lightgreen;
+}
+
+.errado {
+    background-color: #ff7b7b;
+}
+</style>
+</head>
+
+<body>
+
+<h2>🎮 Quiz - Dispositivos de Entrada e Saída</h2>
+
+<div class="pergunta">
+<p>1. O teclado é um dispositivo de:</p>
+<button onclick="responder(this, true)">Entrada</button>
+<button onclick="responder(this, false)">Saída</button>
+<button onclick="responder(this, false)">E/S</button>
+</div>
+
+<div class="pergunta">
+<p>2. O monitor serve para:</p>
+<button onclick="responder(this, false)">Enviar dados</button>
+<button onclick="responder(this, true)">Receber dados</button>
+</div>
+
+<div class="pergunta">
+<p>3. Qual é um dispositivo de entrada?</p>
+<button onclick="responder(this, true)">Mouse</button>
+<button onclick="responder(this, false)">Impressora</button>
+</div>
+
+<div class="pergunta">
+<p>4. Qual é um dispositivo de saída?</p>
+<button onclick="responder(this, false)">Teclado</button>
+<button onclick="responder(this, true)">Monitor</button>
+</div>
+
+<div class="pergunta">
+<p>5. O touchscreen é:</p>
+<button onclick="responder(this, false)">Entrada</button>
+<button onclick="responder(this, false)">Saída</button>
+<button onclick="responder(this, true)">Entrada e Saída</button>
+</div>
+
+<h3 id="resultado"></h3>
+
+<script>
+let pontos = 0;
+let respondidas = 0;
+
+function responder(botao, correto) {
+    if (botao.classList.contains("clicado")) return;
+
+    botao.classList.add("clicado");
+
+    if (correto) {
+        botao.classList.add("correto");
+        pontos++;
+    } else {
+        botao.classList.add("errado");
+    }
+
+    respondidas++;
+
+    if (respondidas === 5) {
+        document.getElementById("resultado").innerText =
+            "🎯 Você acertou " + pontos + " de 5!";
+    }
+}
+</script>
+
+</body>
+</html>
